@@ -45,3 +45,47 @@
 	font-size: 1rem;
 	outline: none;
 }
+
+.chat-link {
+	background: none;
+	border: none;
+	color: #ececf1;
+	cursor: pointer;
+	display: block;
+	font-size: 1rem;
+	padding: 0.5rem 0;
+	text-align: left;
+	width: 100%;
+}
+
+.chat-link:hover {
+	text-decoration: underline;
+}
+
+.chat-link.active {
+	color: #8ab4f8;
+	font-weight: bold;
+}
+
+.sidebar-title {
+	font-weight: bold;
+	font-size: 1.25rem;
+	margin-bottom: 1rem;
+}
+
+.new-chat-btn {
+	background-color: transparent;
+	border: 1px solid rgba(255, 255, 255, 0.2);
+	border-radius: 0.25rem;
+	color: #ececf1;
+	cursor: pointer;
+	font-size: 0.875rem;
+	margin-bottom: 1rem;
+	padding: 0.75rem;
+	text-align: left;
+	width: 100%;
+}
+
+.new-chat-btn:hover {
+	background-color: rgba(255, 255, 255, 0.1);
+}
