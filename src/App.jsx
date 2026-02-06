@@ -1,9 +1,9 @@
-import './App.css';
-import AppLayout from './components/AppLayout';
-import ChatView from './components/ChatView';
-import Composer from './components/Composer';
-import MessageList from './components/MessageList';
-import Sidebar from './components/Sidebar';
+import './App.css'
+import AppLayout from './components/AppLayout'
+import ChatView from './components/ChatView'
+import Composer from './components/Composer'
+import MessageList from './components/MessageList'
+import Sidebar from './components/Sidebar'
 
 function App() {
   return (
@@ -14,7 +14,7 @@ function App() {
         <Composer />
       </ChatView>
     </AppLayout>
-  );
+  )
 }
 
-export default App;
+export default App
