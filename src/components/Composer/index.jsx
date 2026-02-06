@@ -1,22 +1,38 @@
 import { useState } from 'react'
 import useChatStore from '../../store'
+import { useChatStream } from '../../hooks/useChatStream'
 
 export default function Composer() {
   const [value, setValue] = useState('')
   const addMessage = useChatStore((state) => state.addMessage)
+  const appendMessageContent = useChatStore(
+    (state) => state.appendMessageContent,
+  )
   const activeConversationId = useChatStore(
     (state) => state.activeConservationId,
   )
+  const { sendMessage, isStreaming } = useChatStream()
 
-  const handleKeyDown = (e) => {
-    if (e.key === 'Enter' && value.trim()) {
+  const handleKeyDown = async (e) => {
+    if (e.key === 'Enter' && value.trim() && !isStreaming) {
+      const content = value
+      setValue('')
       addMessage({
         id: Date.now().toString(),
         conversationId: activeConversationId,
         role: 'user',
-        content: value,
+        content,
       })
-      setValue('')
+      const assistantId = (Date.now() + 1).toString()
+      addMessage({
+        id: assistantId,
+        conversationId: activeConversationId,
+        role: 'assistant',
+        content: '',
+      })
+      await sendMessage(content, (chunk) => {
+        appendMessageContent(assistantId, chunk)
+      })
     }
   }
 
@@ -29,6 +45,7 @@ export default function Composer() {
         value={value}
         onChange={(e) => setValue(e.target.value)}
         onKeyDown={handleKeyDown}
+        disabled={isStreaming}
       />
     </div>
   )
