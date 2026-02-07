@@ -50,6 +50,12 @@ const useChatStore = create((set) => ({
         m.id === id ? { ...m, content: (m.content || '') + content } : m,
       ),
     })),
+  setError: (id, isError) =>
+    set((state) => ({
+      messages: state.messages.map((m) =>
+        m.id === id ? { ...m, isError } : m,
+      ),
+    })),
   activeConservationId: '1',
   setActiveConversation: (id) => set(() => ({ activeConservationId: id })),
 }))

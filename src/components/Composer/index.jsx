@@ -8,6 +8,7 @@ export default function Composer() {
   const appendMessageContent = useChatStore(
     (state) => state.appendMessageContent,
   )
+  const setError = useChatStore((state) => state.setError)
   const activeConversationId = useChatStore(
     (state) => state.activeConservationId,
   )
@@ -43,6 +44,7 @@ export default function Composer() {
           assistantId,
           `Error generating response: ${error.message}`,
         )
+        setError(assistantId, true)
       }
     }
   }

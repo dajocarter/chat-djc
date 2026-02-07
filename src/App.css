@@ -52,6 +52,12 @@
   text-align: left;
 }
 
+.message.error {
+  background-color: #5c2b2b;
+  color: #ff9999;
+  border: 1px solid #ff4444;
+}
+
 .composer {
   padding: 2rem;
   background-color: #343541;
