@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import useChatStore from '../../store'
 import { useChatStream } from '../../hooks/useChatStream'
 
@@ -11,7 +11,11 @@ export default function Composer() {
   const activeConversationId = useChatStore(
     (state) => state.activeConservationId,
   )
-  const { sendMessage, isStreaming } = useChatStream()
+  const { sendMessage, isStreaming, abort } = useChatStream()
+
+  useEffect(() => {
+    abort()
+  }, [activeConversationId, abort])
 
   const handleKeyDown = async (e) => {
     if (e.key === 'Enter' && value.trim() && !isStreaming) {
@@ -30,9 +34,16 @@ export default function Composer() {
         role: 'assistant',
         content: '',
       })
-      await sendMessage(content, (chunk) => {
-        appendMessageContent(assistantId, chunk)
-      })
+      try {
+        await sendMessage(content, (chunk) => {
+          appendMessageContent(assistantId, chunk)
+        })
+      } catch (error) {
+        appendMessageContent(
+          assistantId,
+          `Error generating response: ${error.message}`,
+        )
+      }
     }
   }
 
